@@ -273,10 +273,12 @@ The start page (`start.html`) asks the backend if the first setup is complete. T
 | `start.html` | Start page that opens setup or login |
 | `arp`, `networksetup` | Replacements for macOS commands |
 | `.env.example` | Example settings |
+| `NEEDS-TESTING.md` | Tests to do on real equipment, with results |
 
 ## Known limits
 
-- Tests with real switches and access points are not complete.
+- Tests with real switches and access points are not complete. [NEEDS-TESTING.md](NEEDS-TESTING.md) lists the open tests.
+- With host networking, the container does not run as root. Thus the Engage TFTP server (UDP port 69) and DHCP server (UDP port 67) probably cannot start. This is not tested. Switch firmware updates and the "Static IP Address + DHCP Server" mode can fail. Use the macvlan mode for these functions.
 - The device "launch UI" links and terminal links (ports 49151 and 8081) are not tested.
 - The Engage update button does not operate.
 - Automatic database backups from the Align appliance mode are not available.
