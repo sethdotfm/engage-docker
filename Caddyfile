@@ -1,0 +1,23 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:{$HTTPS_PORT} {
+	bind {$HTTPS_LISTEN}
+	tls /home/engage/certs/cert.pem /home/engage/certs/key.pem
+	# The backend's login filter 403s "/", and the desktop app picks the setup or login URL itself.
+	handle / {
+		root * /etc/caddy
+		rewrite * /start.html
+		file_server
+	}
+	reverse_proxy https://127.0.0.1:{$ENGAGE_PORT} {
+		# The backend rejects requests whose User-Agent lacks "Engage" plus the launch token.
+		header_up User-Agent "Engage {$ENGAGE_TOKEN}"
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}

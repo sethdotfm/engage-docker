@@ -1,0 +1,10 @@
+.git
+.env
+*.exe
+*.zip
+Engage/
+Engage-Windows-*
+!Engage-Windows-V*.zip
+README.md
+AGENTS.md
+CLAUDE.md

@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Engage</title>
+<p>Starting Engage…</p>
+<script>
+// Mirrors checkServer() in the desktop app's main.js: 920002 means first-run setup, 910006 means still starting.
+async function go() {
+  try {
+    const r = await fetch("/ac/api/v1/init", { cache: "no-store" });
+    const code = (await r.json()).resp.respCode;
+    if (code === 920002) return location.replace("/index.html#/login?initialized=false");
+    if (code === 0) return location.replace("/index.html?initialized=true");
+  } catch (e) {}
+  setTimeout(go, 1000);
+}
+go();
+</script>

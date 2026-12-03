@@ -1,0 +1,4 @@
+#!/bin/sh
+# macOS-only command the backend calls in its macOS mode to look up hardware ports and DHCP state.
+# Printing nothing makes it treat every interface as DHCP state unknown, which lists it in every setup mode.
+exit 0

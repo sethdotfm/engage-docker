@@ -1,0 +1,26 @@
+services:
+  engage:
+    build:
+      context: .
+      args:
+        ENGAGE_VERSION: ${ENGAGE_VERSION:-2.6.3.5}
+    image: engage:${ENGAGE_VERSION:-2.6.3.5}
+    # Engage discovers switches and APs by broadcast/mDNS on the local segment.
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    environment:
+      HTTPS_PORT: ${HTTPS_PORT:-8443}
+      HTTPS_LISTEN: ${HTTPS_LISTEN:-0.0.0.0}
+      JAVA_XMX: ${JAVA_XMX:-2048m}
+    volumes:
+      - data:/home/engage/Documents/Engage
+      - certs:/home/engage/certs
+      - logs:/opt/engage/logs
+      - images:/opt/engage/images
+
+volumes:
+  data:
+  certs:
+  logs:
+  images:

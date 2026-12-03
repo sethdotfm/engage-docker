@@ -1,0 +1,4 @@
+#!/bin/sh
+# The backend runs in its macOS mode (see entrypoint.sh) and parses `arp -an` in macOS's format.
+# Linux arp appends "[ether]" after the MAC, which fails its MAC check.
+exec ip -4 neigh show | awk '$4 == "lladdr" { print "? (" $1 ") at " $5 " on " $3 " ifscope [ethernet]" }'
